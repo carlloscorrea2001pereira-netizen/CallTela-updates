@@ -1,8 +1,8 @@
 {
-  "version": "1.7.4",
-  "notes": "Servidor no PC do Carllos via Tailscale Funnel, sem cota do LiveKit Cloud",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.4-app.asar.b64",
+  "version": "1.7.5",
+  "notes": "Correcao do passe de entrada do servidor no PC (HTTP 404 na 1.7.4)",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.5-app.asar.b64",
   "encoding": "base64",
-  "sha256": "2474902e110c76c43cc97a235363b4ff4ef9f5697dab26b2b6029d1f2543ca70",
+  "sha256": "998bafffd1520f67b902c8917c5aad74a1283561be20ba5a4ed5828226a190e7",
   "mandatory": true
 }
