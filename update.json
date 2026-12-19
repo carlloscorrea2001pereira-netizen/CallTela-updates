@@ -1,8 +1,8 @@
 {
-  "version": "1.7.1",
-  "notes": "Entrada instantanea pelo servidor, URLs pre-configuradas e correcao de conexoes acumuladas",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.1-app.asar.b64",
+  "version": "1.7.2",
+  "notes": "Correcao do auto-update: download em arquivo temporario sem crash Invalid package",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.2-app.asar.b64",
   "encoding": "base64",
-  "sha256": "c2d7e0cfa5ecb645133c7cc21bb57032a4232ccfc72a0b8a77bd9cc75ffe5334",
+  "sha256": "e1787cdf1bb8ed0aa3632fabbc78516c9ac49b21a424fa9e7af1b69b5b574b69",
   "mandatory": true
 }
