@@ -1,8 +1,8 @@
 {
-  "version": "1.7.3",
-  "notes": "Sem envio de arquivo no chat (economia de cota do servidor); texto e GIF por link continuam",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.3-app.asar.b64",
+  "version": "1.7.4",
+  "notes": "Servidor no PC do Carllos via Tailscale Funnel, sem cota do LiveKit Cloud",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.4-app.asar.b64",
   "encoding": "base64",
-  "sha256": "f136bd0c696a468f20e8a4e5c16757bb69220a8b8e23a38e3b29eb5a29dfbecb",
+  "sha256": "2474902e110c76c43cc97a235363b4ff4ef9f5697dab26b2b6029d1f2543ca70",
   "mandatory": true
 }
