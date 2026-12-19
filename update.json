@@ -1,8 +1,8 @@
 {
-  "version": "1.7.5",
-  "notes": "Correcao do passe de entrada do servidor no PC (HTTP 404 na 1.7.4)",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.5-app.asar.b64",
+  "version": "1.7.6",
+  "notes": "Supressao de ruido forte RNNoise local e correcao do microfone no servidor",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.6-app.asar.b64",
   "encoding": "base64",
-  "sha256": "998bafffd1520f67b902c8917c5aad74a1283561be20ba5a4ed5828226a190e7",
+  "sha256": "0871126b2626ebb298e70e7f096284af58bc9556022b15fb7ef843ba76a8a028",
   "mandatory": true
 }
