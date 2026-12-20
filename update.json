@@ -1,8 +1,8 @@
 {
-  "version": "1.7.14",
-  "notes": "Layout novo: redesenho completo da cara do programa, mesma sala, mesma voz e mesma live em ate 4K.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.14-app.asar.b64",
+  "version": "1.7.15",
+  "notes": "Pacote de funcionalidades: volume por pessoa, push-to-talk e atalhos, qualidade da conexão, status, reações/respostas/fixar/buscar no chat, soundboard e notificações configuráveis",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.15-app.asar.b64",
   "encoding": "base64",
-  "sha256": "9cce216901b4da3243b48b0147c40d742cd53c5cae74e46424bc6f78d44db291",
+  "sha256": "41184de6e1a53be61f48e1798ddf612fc74c0d589024e245e2e709c36f560946",
   "mandatory": true
 }
