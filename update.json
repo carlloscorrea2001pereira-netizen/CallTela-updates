@@ -1,8 +1,8 @@
 {
-  "version": "1.7.18",
-  "notes": "Mesma base no PC e no celular: quem esta so na sala pelo celular aparece fora da call, o PC aberto anuncia presenca na sala, e a lista de membros do grupo sincroniza entre aparelhos.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.18-app.asar.b64",
+  "version": "1.7.19",
+  "notes": "Seletor de cor proprio no tema do app: arraste a bolinha na area de cor, paleta e codigo hex, sem popup branco. Configuracoes sem texto cortado.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.19-app.asar.b64",
   "encoding": "base64",
-  "sha256": "4c76da3fd5fd6adc74c6e36a1115ed5f1abaa2d025a6ed97dae67fad321bd896",
+  "sha256": "372d227077487fe3fac3a4a12a985bf4a7714375d09448395d3c0e01d5867f46",
   "mandatory": true
 }
