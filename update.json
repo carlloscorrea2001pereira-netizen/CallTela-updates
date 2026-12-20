@@ -1,8 +1,8 @@
 {
-  "version": "1.7.10",
-  "notes": "Live ate 4K sem lag: camadas adaptativas, voz com prioridade e volume do microfone ate 400% (padrao 200%). Layout polido.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.10-app.asar.b64",
+  "version": "1.7.11",
+  "notes": "Voz sem delay: microfone com latencia minima (sem compressor/RNNoise no padrao), voz 32kbps sem RED, live 4K com teto menor protegendo a voz, atualizador sem cache velho.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.11-app.asar.b64",
   "encoding": "base64",
-  "sha256": "805c1de56b6444b2cd356fae429edafa3eba2f4f4c29ab8dd56ecd2eb9ed358e",
+  "sha256": "184e914752fa10893ad0301cf1181c8461d249369b4699ee78e633e7239701c8",
   "mandatory": true
 }
