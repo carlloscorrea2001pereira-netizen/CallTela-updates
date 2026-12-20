@@ -1,8 +1,8 @@
 {
-  "version": "1.7.7",
-  "notes": "Rollback de voz: supressao nativa padrao, RNNoise experimental opt-in e clique para assistir tela restaurado",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.7-app.asar.b64",
+  "version": "1.7.8",
+  "notes": "GIF animado no perfil/banner, cartao de perfil e quem assiste sua live",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.8-app.asar.b64",
   "encoding": "base64",
-  "sha256": "9c9ca45b292842b0eff439ee3f41ec4d0196830b58f143fa827abb438db850f5",
+  "sha256": "a447510d04b8fbc8cc3138829f475a62e75ccfdda4f5b3d6e92485543bd564f0",
   "mandatory": true
 }
