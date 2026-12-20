@@ -1,8 +1,8 @@
 {
-  "version": "1.7.12",
-  "notes": "Agora e Call do Rato: novo nome e logo do mascote rato de headset no icone e nas telas. Perfil, sala, convite e configuracoes preservados.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.12-app.asar.b64",
+  "version": "1.7.13",
+  "notes": "Atalho novo sem baixar nada: ao abrir, o programa troca o atalho da area de trabalho para Call do Rato com o icone do rato e apaga o antigo. Textos explicativos removidos.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.13-app.asar.b64",
   "encoding": "base64",
-  "sha256": "92a7bf7bfc0839e9dfa4f7eea89c680254da68b8b38457ffce19f06da832a104",
+  "sha256": "e59212262bef29ea4deda67157aa8ec1d9ed68cf95eb1d4206aa195bcb65d592",
   "mandatory": true
 }
