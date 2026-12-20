@@ -1,8 +1,8 @@
 {
-  "version": "1.7.15",
-  "notes": "Pacote de funcionalidades: volume por pessoa, push-to-talk e atalhos, qualidade da conexão, status, reações/respostas/fixar/buscar no chat, soundboard e notificações configuráveis",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.15-app.asar.b64",
+  "version": "1.7.16",
+  "notes": "Texto vazado corrigido: Transmitir tela em largura total, Soundboard e Sair lado a lado sem cortar.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.16-app.asar.b64",
   "encoding": "base64",
-  "sha256": "41184de6e1a53be61f48e1798ddf612fc74c0d589024e245e2e709c36f560946",
+  "sha256": "1525921baa90b63a1f8100abd9396a86002c73968a5c4da2b5a1129718f38da3",
   "mandatory": true
 }
