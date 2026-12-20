@@ -1,8 +1,8 @@
 {
-  "version": "1.7.17",
-  "notes": "Audios personalizados no soundboard: adicione mp3/wav/ogg/m4a de ate 2 MB (primeiros 10 segundos), biblioteca Meus audios salva neste PC, renomear/excluir, toca para todo mundo na call. Campo de mensagem e botao Soundboard sem corte.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.17-app.asar.b64",
+  "version": "1.7.18",
+  "notes": "Mesma base no PC e no celular: quem esta so na sala pelo celular aparece fora da call, o PC aberto anuncia presenca na sala, e a lista de membros do grupo sincroniza entre aparelhos.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.18-app.asar.b64",
   "encoding": "base64",
-  "sha256": "5afe2badb6e253f20a4507347e564c0a295b1dd8b95265ef35bdcd86acf28e3c",
+  "sha256": "4c76da3fd5fd6adc74c6e36a1115ed5f1abaa2d025a6ed97dae67fad321bd896",
   "mandatory": true
 }
