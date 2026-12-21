@@ -1,8 +1,8 @@
 {
-  "version": "1.7.25",
-  "notes": "Pacote de layout: membros à direita estilo Discord com foto, nome, status e anel verde falando; palco central em grade com quem está na call quando não há live; chat agrupado por pessoa com hora no hover e separador de dia; topo enxuto com sala, online e convite no ícone.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.25-app.asar.b64",
+  "version": "1.7.26",
+  "notes": "Conta opcional: criar conta, entrar com usuário e senha ou com Google, vincular Google, trocar senha e sair em Configurações > Conta. Sem entrar, tudo funciona como sempre. Entrando, perfil, convite da sala e soundboard sincronizam entre aparelhos sem apagar o que já existe neste PC.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.26-app.asar.b64",
   "encoding": "base64",
-  "sha256": "6970b5e3f484661b53b9944d1f503a8b42548f7bba42bdc4deb5acbf71dfcb20",
+  "sha256": "7ff8221820aa71cb7fb67b9a17786f4923d33f04fbb5a4eb5abad8d48ffd212d",
   "mandatory": true
 }
