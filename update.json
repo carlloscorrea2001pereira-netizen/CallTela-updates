@@ -1,8 +1,8 @@
 {
-  "version": "1.7.19",
-  "notes": "Seletor de cor proprio no tema do app: arraste a bolinha na area de cor, paleta e codigo hex, sem popup branco. Configuracoes sem texto cortado.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.19-app.asar.b64",
+  "version": "1.7.20",
+  "notes": "Pacote do PC: aviso de atualização mostrando versão atual e nova, teste de microfone nas Configurações, opção de compartilhar o áudio do sistema/jogo na tela inteira e atalho de mutar visível.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.20-app.asar.b64",
   "encoding": "base64",
-  "sha256": "372d227077487fe3fac3a4a12a985bf4a7714375d09448395d3c0e01d5867f46",
+  "sha256": "0fd561eb4cd67bc2a364aa82963c9aef51257c5a708fe846654bdcf6c998b3dc",
   "mandatory": true
 }
