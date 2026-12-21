@@ -1,8 +1,8 @@
 {
-  "version": "1.7.21",
-  "notes": "Soundboard estilo Discord: grade de tiles grandes com emoji, busca, favoritos e recentes, volume no painel e adicionar varios audios de uma vez.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.21-app.asar.b64",
+  "version": "1.7.22",
+  "notes": "Soundboard: cada som com emoji proprio (nada de rato repetido), nome grande e legivel no tile.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.22-app.asar.b64",
   "encoding": "base64",
-  "sha256": "38180a99224416906fc7e43cce86ac0e170548b90d64b42eab9f7a3a57ba8ef7",
+  "sha256": "675ae077838fd7ee4065f52b0cbedc20cd8a3cb0d1c6b07871943810da642987",
   "mandatory": true
 }
