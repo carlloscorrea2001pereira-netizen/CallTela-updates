@@ -1,8 +1,8 @@
 {
-  "version": "1.7.23",
-  "notes": "Painel inferior limpo: sem chip de atalho ao lado do microfone e cartão do usuário só com foto e status.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.23-app.asar.b64",
+  "version": "1.7.24",
+  "notes": "Soundboard só com os seus áudios: os sons embutidos saíram e ficam só os personalizados que você adiciona, com busca, favoritos, recentes e volume.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.24-app.asar.b64",
   "encoding": "base64",
-  "sha256": "c307746f4c165adc989a1bd38acf063d6c210f2bb4a8c8159929cdb4d8840ced",
+  "sha256": "16d7bd7bc1455a794482050e2827fc5f6defe5de25fff36d2dbc3e09fb289bd1",
   "mandatory": true
 }
