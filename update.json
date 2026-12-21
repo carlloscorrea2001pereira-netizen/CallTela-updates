@@ -1,8 +1,8 @@
 {
-  "version": "1.7.20",
-  "notes": "Pacote do PC: aviso de atualização mostrando versão atual e nova, teste de microfone nas Configurações, opção de compartilhar o áudio do sistema/jogo na tela inteira e atalho de mutar visível.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.20-app.asar.b64",
+  "version": "1.7.21",
+  "notes": "Soundboard estilo Discord: grade de tiles grandes com emoji, busca, favoritos e recentes, volume no painel e adicionar varios audios de uma vez.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.21-app.asar.b64",
   "encoding": "base64",
-  "sha256": "0fd561eb4cd67bc2a364aa82963c9aef51257c5a708fe846654bdcf6c998b3dc",
+  "sha256": "38180a99224416906fc7e43cce86ac0e170548b90d64b42eab9f7a3a57ba8ef7",
   "mandatory": true
 }
