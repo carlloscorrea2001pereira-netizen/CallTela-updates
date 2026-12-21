@@ -1,8 +1,8 @@
 {
-  "version": "1.7.24",
-  "notes": "Soundboard só com os seus áudios: os sons embutidos saíram e ficam só os personalizados que você adiciona, com busca, favoritos, recentes e volume.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.24-app.asar.b64",
+  "version": "1.7.25",
+  "notes": "Pacote de layout: membros à direita estilo Discord com foto, nome, status e anel verde falando; palco central em grade com quem está na call quando não há live; chat agrupado por pessoa com hora no hover e separador de dia; topo enxuto com sala, online e convite no ícone.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.25-app.asar.b64",
   "encoding": "base64",
-  "sha256": "16d7bd7bc1455a794482050e2827fc5f6defe5de25fff36d2dbc3e09fb289bd1",
+  "sha256": "6970b5e3f484661b53b9944d1f503a8b42548f7bba42bdc4deb5acbf71dfcb20",
   "mandatory": true
 }
