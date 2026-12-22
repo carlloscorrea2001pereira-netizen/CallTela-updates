@@ -1,10 +1,10 @@
 {
   "app": "call-do-rato-mobile",
-  "version": "0.7.0",
-  "versionCode": 7,
+  "version": "0.8.0",
+  "versionCode": 8,
   "apkUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/mobile/CallDoRato-Android.apk",
-  "sha256": "efea463d61c24814c9e566265ad0c831daad78e66a24399a5b7453eec387aaa1",
-  "size": 4991167,
-  "notes": "Nova versao do Call do Rato para Android.",
+  "sha256": "ece1ea92f20b1ef7ec1eca32aac0406a6cd9574deccc3b4e9de3b3eb3a25f277",
+  "size": 4992946,
+  "notes": "Correcao do login entre aparelhos: o perfil da conta agora sincroniza mesmo com muitos sons no soundboard, e novo botao Enviar perfil deste celular para a conta.",
   "mandatory": false
 }
