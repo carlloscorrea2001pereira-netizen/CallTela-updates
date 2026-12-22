@@ -1,8 +1,8 @@
 {
-  "version": "1.7.28",
-  "notes": "Correcao do login entre aparelhos: o perfil da conta agora sincroniza mesmo com muitos sons no soundboard, e novo botao Enviar perfil deste PC para a conta para recuperar o perfil certo.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.28-app.asar.b64",
+  "version": "1.7.29",
+  "notes": "Sem @usuario na tela: lista de membros, perfil, palco da call e botao de conta mostram so nome, foto e status. Criar conta, logar ou entrar com Google sincroniza automaticamente na hora (conta vazia recebe perfil/sala/sons deste PC; conta com perfil puxa o perfil dela), com aviso de sincronizado.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.29-app.asar.b64",
   "encoding": "base64",
-  "sha256": "d5fe70f202238346dceb229b442b9d056810d01fab7740ee4e88f74f9f40c48b",
+  "sha256": "827a7f1b68a04574c4f53ccc07102913c14fd97d1e2ef2d2a9c59182ddc3dd38",
   "mandatory": true
 }
