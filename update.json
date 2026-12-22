@@ -1,8 +1,8 @@
 {
-  "version": "1.7.29",
-  "notes": "Sem @usuario na tela: lista de membros, perfil, palco da call e botao de conta mostram so nome, foto e status. Criar conta, logar ou entrar com Google sincroniza automaticamente na hora (conta vazia recebe perfil/sala/sons deste PC; conta com perfil puxa o perfil dela), com aviso de sincronizado.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.29-app.asar.b64",
+  "version": "1.7.30",
+  "notes": "Transferencia de call entre aparelhos da mesma conta: entrar no celular derruba o PC da call (continua logado na sala, com aviso) e vice-versa; mesma conta aparece uma vez so na lista/palco. Correcoes de audio: voz de quem ja estava nao some para quem entra, assinatura do microfone explicita, mute/volume por pessoa visivel e sem atingir o outro aparelho, desensurdecer devolve o microfone, barra de nivel do microfone enviado. Aviso de versao separa PC e celular.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.30-app.asar.b64",
   "encoding": "base64",
-  "sha256": "827a7f1b68a04574c4f53ccc07102913c14fd97d1e2ef2d2a9c59182ddc3dd38",
+  "sha256": "2c64356ee30597659e265c4258a07de287ed84b4b0cb96e212bd1c86fc972c08",
   "mandatory": true
 }
