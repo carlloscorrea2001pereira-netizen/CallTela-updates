@@ -1,8 +1,8 @@
 {
-  "version": "1.7.32",
-  "notes": "Soundboard sem eco duplicado na live: transmitindo tela com o audio do sistema, os efeitos nao tocam mais no PC de quem transmite (nem os dele, nem os dos outros), entao quem assiste ouve uma vez so pelo soundboard; aviso discreto no painel e volta ao normal ao parar a live. Inclui o ping honesto da 1.7.31 para quem atualizou na janela curta.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.32-app.asar.b64",
+  "version": "1.7.33",
+  "notes": "Auditoria completa: clicar na live de outra pessoa com a sua aberta agora abre no palco sem encerrar sua transmissao; audio da live recua sob as vozes para nao ecoar na transmissao; diagnostico sem vazar convite, GIF do chat, login na call transfere, chat/soundboard e atualizador mais robustos.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.33-app.asar.b64",
   "encoding": "base64",
-  "sha256": "e62080c4e3857fb8593091e4658b18865a8770dcb8e82734e10c41abd92a558a",
+  "sha256": "d9698636899005679e52a49d6ea7cdc51b55a1959dc4250ded803baaa8efa0b9",
   "mandatory": true
 }
