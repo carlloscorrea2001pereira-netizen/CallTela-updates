@@ -1,8 +1,8 @@
 {
   "version": "1.7.31",
-  "notes": "Olho magico mostrar/ocultar senha: todos os campos de senha (entrar/criar conta e trocar senha atual/nova/repetir) ganharam o olho clicavel dentro do campo para ver o que digitou; volta a ocultar ao fechar as Configuracoes, trocar de aba e apos entrar/criar conta/trocar a senha.",
+  "notes": "Olho magico mostrar/ocultar senha em todos os campos (entrar/criar conta e trocar senha), voltando a ocultar ao fechar/trocar de aba/apos sucesso. Ping honesto no topo: usa o par de rede selecionado da voz e a mediana das amostras recentes, sem inflar com pico isolado ou par velho de sondagem; latencia alta de verdade continua aparecendo.",
   "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.31-app.asar.b64",
   "encoding": "base64",
-  "sha256": "e993082503d0b387fb0824b5e88d39467341de4d2dcc187f09f7b113ed841c54",
+  "sha256": "e56da2b3e74e843cafcf7e5b82cd37fbaee6cba5c8797e811c170df17fa1c5cb",
   "mandatory": true
 }
