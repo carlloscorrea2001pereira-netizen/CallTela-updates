@@ -1,10 +1,10 @@
 {
   "app": "call-do-rato-mobile",
-  "version": "0.10.0",
-  "versionCode": 10,
+  "version": "0.11.0",
+  "versionCode": 11,
   "apkUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/mobile/CallDoRato-Android.apk",
-  "sha256": "38e62a34510966247ba22606b01aa904022d8232ed9d042184aaf5b5f47dbc47",
-  "size": 5000699,
-  "notes": "Transferencia de call entre aparelhos da mesma conta, um perfil so na lista sem duplicar, correcoes de audio nos dois sentidos e aviso de versao corrigido.",
+  "sha256": "ad3bcd9fc2057d5319dc9f8ba2b3ef1cf47c592dc26750a3bdd04829622fcfc3",
+  "size": 5001897,
+  "notes": "Olho magico para mostrar e ocultar a senha ao criar conta, entrar e trocar a senha.",
   "mandatory": false
 }
