@@ -1,8 +1,8 @@
 {
-  "version": "1.7.34",
-  "notes": "Segunda auditoria: roster de membros sem republicar em loop, sonda de presenca mais leve, convite com espacos aceito, relogio adiantado nao congela sala/transferencia, ping velho nao fica fixo, trocar de live sem audio duplicado, citacao do historico e tetos em dados remotos.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.34-app.asar.b64",
+  "version": "1.7.35",
+  "notes": "Foto de quem esta na call nao some mais fora da call: na pre-visualizacao do canal de voz e na lista de membros a foto aparece igual dentro e fora da call.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.35-app.asar.b64",
   "encoding": "base64",
-  "sha256": "85f8667653c3a4f0eee4d626b4b9c446f236a2047a184f552e7276dc8f4dc1c9",
+  "sha256": "429acb53421fc4d793179a6a22ed2eee23ade03b3b5a4714f50d5db01d662b33",
   "mandatory": true
 }
