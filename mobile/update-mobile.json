@@ -1,10 +1,10 @@
 {
   "app": "call-do-rato-mobile",
-  "version": "0.12.0",
-  "versionCode": 12,
+  "version": "0.13.0",
+  "versionCode": 13,
   "apkUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/mobile/CallDoRato-Android.apk",
-  "sha256": "67861966718ecef03d9857c5b764853ffd51e444b3187ff8301b91c2500635ff",
-  "size": 5003356,
-  "notes": "Auditoria completa e correcoes: trocar de live, chat, soundboard, conta e reconexao mais estaveis no celular.",
+  "sha256": "071224b9cec3288b6a0995aa2c724497e03b7f8a14f362d68b51adbda3ce9da5",
+  "size": 5007391,
+  "notes": "Varredura completa e correcoes: chat, conta, soundboard, entrada e telas pequenas mais estaveis no celular.",
   "mandatory": false
 }
