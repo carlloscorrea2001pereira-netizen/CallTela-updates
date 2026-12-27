@@ -1,8 +1,8 @@
 {
-  "version": "1.7.36",
-  "notes": "Qualidade da live para quem assiste: corrigido o ~400p de quem via a transmissao mesmo com captura em 1080p/4K. Quem assiste agora pede a camada alta e a queda automatica de qualidade so acontece com rede ruim sustentada.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.36-app.asar.b64",
+  "version": "1.7.37",
+  "notes": "Correcao urgente do loop de atualizacao: o ajudante de troca agora espera o programa fechar antes de copiar (antes o backup com o programa aberto falhava e a versao antiga reabria pedindo o mesmo update). Se uma troca nao se concretizar, o programa avisa e deixa entrar em vez de prender na tela de atualizacao.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.37-app.asar.b64",
   "encoding": "base64",
-  "sha256": "7277079903b24e7f72bcc188caa3af16b250d7dbea6c22ebb7e5961d30ae0e05",
+  "sha256": "79325e6556c60a20567f37a89f73b0dbc7bd39f422808fd50b6ebb8954e0564d",
   "mandatory": true
 }
