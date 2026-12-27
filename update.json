@@ -1,8 +1,8 @@
 {
-  "version": "1.7.35",
-  "notes": "Foto de quem esta na call nao some mais fora da call: na pre-visualizacao do canal de voz e na lista de membros a foto aparece igual dentro e fora da call.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.35-app.asar.b64",
+  "version": "1.7.36",
+  "notes": "Qualidade da live para quem assiste: corrigido o ~400p de quem via a transmissao mesmo com captura em 1080p/4K. Quem assiste agora pede a camada alta e a queda automatica de qualidade so acontece com rede ruim sustentada.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.36-app.asar.b64",
   "encoding": "base64",
-  "sha256": "429acb53421fc4d793179a6a22ed2eee23ade03b3b5a4714f50d5db01d662b33",
+  "sha256": "7277079903b24e7f72bcc188caa3af16b250d7dbea6c22ebb7e5961d30ae0e05",
   "mandatory": true
 }
