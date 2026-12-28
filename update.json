@@ -1,8 +1,8 @@
 {
-  "version": "1.7.38",
-  "notes": "Qualidade da live para quem assiste: corrigido o 640x360 mesmo apos a 1.7.36. O adaptiveStream mandava o tamanho do quadrado da live e anulava o pedido de camada alta; agora quem manda e o pedido explicito, camada alta no palco e media na miniatura. Voz nao mudou.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.38-app.asar.b64",
+  "version": "1.7.39",
+  "notes": "Live nitida sem travadas: o automatico comecava no perfil 4K e a camada alta ia com teto de 5,5 Mbps mesmo transmitindo tela 1080p, enchendo a fila do relay e travando em rajadas. Agora o teto da camada alta e proporcional a altura real da tela (1080p 2,5 Mbps, 1440p 3,5 Mbps, 4K mantem 5,5), sem baixar resolucao nem fps. Voz nao mudou.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.39-app.asar.b64",
   "encoding": "base64",
-  "sha256": "29bb29c2c46a877b43e9f386f9ad8a32131369dd25d1a42afaf97a114a673160",
+  "sha256": "0d71bda5439ae0fd9e34978ff6bfebe68da599f1bc751c82467379de7fde747b",
   "mandatory": true
 }
