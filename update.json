@@ -1,6 +1,6 @@
 {
   "version": "1.7.42",
-  "notes": "Atualizar sem janela preta: o ajudante de troca roda totalmente oculto, nenhuma janela de CMD aparece e nada fica aberto depois que o programa reabre.",
+  "notes": "Atualização 1.7.42: durante a troca vai abrir uma janela preta, é normal, não feche. O programa reabre sozinho já atualizado, e isso não acontece nas próximas atualizações.",
   "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.42-app.asar.b64",
   "encoding": "base64",
   "sha256": "cb4a73ff5d07087a6cd0f859e7951bb70fcb04e8c3695464adae8e23b233e228",
