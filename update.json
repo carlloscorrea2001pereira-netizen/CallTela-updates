@@ -1,8 +1,8 @@
 {
-  "version": "1.7.41",
-  "notes": "Auto-update resolve sozinho, sem baixar nada por fora: ao clicar em atualizar o programa reconsulta o manifesto na hora (nunca baixa patch velho removido do repositorio), baixa sem cache velho, e o ajudante de troca espera o programa fechar por inteiro e guarda o backup renomeando o arquivo, que passa onde a copia falhava e fazia pedir atualizacao a cada abertura. Voz, live, login, chat e soundboard nao mudaram.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.41-app.asar.b64",
+  "version": "1.7.42",
+  "notes": "Atualizar sem janela preta: o ajudante de troca roda totalmente oculto, nenhuma janela de CMD aparece e nada fica aberto depois que o programa reabre.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.42-app.asar.b64",
   "encoding": "base64",
-  "sha256": "9674e1421d50ddbb6c40e7a1f2b4bb372a0f1605a41e53f42abdcb1336e287ec",
+  "sha256": "cb4a73ff5d07087a6cd0f859e7951bb70fcb04e8c3695464adae8e23b233e228",
   "mandatory": true
 }
