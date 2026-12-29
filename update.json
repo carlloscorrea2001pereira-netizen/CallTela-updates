@@ -1,8 +1,8 @@
 {
-  "version": "1.7.40",
-  "notes": "Atualizacao sem loop: quem ficou pedindo a mesma atualizacao a cada abertura nao fica mais preso. A tentativa e registrada antes do download e, se a troca nao se concretizar neste PC, o programa entra direto nas proximas aberturas (aviso em Configuracoes, com tentar de novo). O ajudante de troca confere o SHA256 do arquivo novo e do ja trocado. Voz, live, login, chat e soundboard nao mudaram.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.40-app.asar.b64",
+  "version": "1.7.41",
+  "notes": "Auto-update resolve sozinho, sem baixar nada por fora: ao clicar em atualizar o programa reconsulta o manifesto na hora (nunca baixa patch velho removido do repositorio), baixa sem cache velho, e o ajudante de troca espera o programa fechar por inteiro e guarda o backup renomeando o arquivo, que passa onde a copia falhava e fazia pedir atualizacao a cada abertura. Voz, live, login, chat e soundboard nao mudaram.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.41-app.asar.b64",
   "encoding": "base64",
-  "sha256": "b7d99ab77a2952ce30aa9a5234ac4a008afa2980a5195d25fe3d26e618c2f8fb",
+  "sha256": "9674e1421d50ddbb6c40e7a1f2b4bb372a0f1605a41e53f42abdcb1336e287ec",
   "mandatory": true
 }
