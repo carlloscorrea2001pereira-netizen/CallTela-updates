@@ -1,8 +1,8 @@
 {
-  "version": "1.7.39",
-  "notes": "Live nitida sem travadas: o automatico comecava no perfil 4K e a camada alta ia com teto de 5,5 Mbps mesmo transmitindo tela 1080p, enchendo a fila do relay e travando em rajadas. Agora o teto da camada alta e proporcional a altura real da tela (1080p 2,5 Mbps, 1440p 3,5 Mbps, 4K mantem 5,5), sem baixar resolucao nem fps. Voz nao mudou.",
-  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.39-app.asar.b64",
+  "version": "1.7.40",
+  "notes": "Atualizacao sem loop: quem ficou pedindo a mesma atualizacao a cada abertura nao fica mais preso. A tentativa e registrada antes do download e, se a troca nao se concretizar neste PC, o programa entra direto nas proximas aberturas (aviso em Configuracoes, com tentar de novo). O ajudante de troca confere o SHA256 do arquivo novo e do ja trocado. Voz, live, login, chat e soundboard nao mudaram.",
+  "patchUrl": "https://raw.githubusercontent.com/carlloscorrea2001pereira-netizen/CallTela-updates/main/calltela-1.7.40-app.asar.b64",
   "encoding": "base64",
-  "sha256": "0d71bda5439ae0fd9e34978ff6bfebe68da599f1bc751c82467379de7fde747b",
+  "sha256": "b7d99ab77a2952ce30aa9a5234ac4a008afa2980a5195d25fe3d26e618c2f8fb",
   "mandatory": true
 }
