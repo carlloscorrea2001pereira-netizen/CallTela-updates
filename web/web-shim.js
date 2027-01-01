@@ -13,12 +13,12 @@
      a secao some das configuracoes;
    - atualizacao: o site sempre serve a versao nova, nao ha
      auto-update nem tela de atualizacao;
-   - login Google: abre em outra aba e a pagina aguarda (poll),
+   - sem login: entrada so com o convite,
      igual ao programa.
    Nenhum convite vai neste arquivo: a pessoa cola o convite na
    tela uma vez e ele fica guardado no navegador dela. */
 (function () {
-  var WEB_VERSION = 'web-1.0.0';
+  var WEB_VERSION = 'web-2.0.0';
 
   function logoSrc() {
     return window.__CALL_DO_RATO_LOGO__ || 'logo-rato.png';

@@ -334,6 +334,8 @@ const state = {
   lkConnecting: false,
   lkMicPublication: null,
   lkMicStats: { packetsSent: null, bytesSent: null, audioLevel: null, at: 0 },
+  lkTransport: null, // {localType, protocol, relayProtocol, jitterBufferMs, at}
+  lkEntryMs: null,
   lkMicPublishError: '',
   lkScreenPublications: [],
   lkScreenPubs: new Map(), // identity -> {video: publication, audio: publication}
@@ -5235,6 +5237,9 @@ function lkHandleTrackSubscribed(track, publication, participant) {
       || (track.kind === 'audio' && source !== LK.Track.Source.ScreenShareAudio)) {
     const mediaTrack = track.mediaStreamTrack;
     if (mediaTrack) {
+      // Delay minimo de verdade: playoutDelayHint e do receiver;
+      // o SDK expoe setPlayoutDelay na track LiveKit.
+      try { if (track.setPlayoutDelay) track.setPlayoutDelay(0); } catch (e) {}
       const stream = typeof MediaStream !== 'undefined'
         ? new MediaStream([mediaTrack])
         : { getAudioTracks: () => [mediaTrack], getTracks: () => [mediaTrack] };
@@ -5345,7 +5350,18 @@ function screenTopBitrate(profile, sourceHeight) {
   const base = (profile && profile.maxBitrate) || 5500000;
   const h = Number(sourceHeight) || 0;
   if (!h) return base;
-  const cap = h <= 1080 ? 2500000 : h <= 1440 ? 3500000 : base;
+  let cap = h <= 1080 ? 2500000 : h <= 1440 ? 3500000 : base;
+  // Web 2.0: em relay/TCP (TURN via Funnel) comecar alto enche a
+  // fila e a voz paga o delay ate o monitor derrubar. No modo
+  // automatico, teto inicial menor; o monitor sobe se a rede
+  // aguentar. Perfil manual continua mandando.
+  const tr = state.lkTransport;
+  if (tr && tr.localType === 'relay'
+      && (tr.relayProtocol === 'tcp' || tr.relayProtocol === 'tls')
+      && typeof screenQualityMode === 'function'
+      && screenQualityMode() === 'auto') {
+    cap = Math.min(cap, 1500000);
+  }
   return Math.min(base, cap);
 }
 async function lkPublishScreen(stream) {
@@ -5521,7 +5537,9 @@ async function pollLiveKitMicStats() {
     const report = await track.getRTCStatsReport();
     if (!report || typeof report.forEach !== 'function') return;
     const pairs = [];
+    const byId = new Map();
     let rtcpRttMs = null;
+    report.forEach((item) => { byId.set(item.id, item); });
     report.forEach((item) => {
       if (item.type === 'outbound-rtp'
           && (item.kind === 'audio' || item.mediaType === 'audio')) {
@@ -5544,6 +5562,23 @@ async function pollLiveKitMicStats() {
     });
     const pairRttMs = candidatePairRttMs(pairs);
     const ownRttMs = pairRttMs !== null ? pairRttMs : rtcpRttMs;
+    // Web 2.0: registra o caminho REAL da midia (candidato local,
+    // protocolo e protocolo do relay) para diagnostico e para o
+    // teto inicial da tela em relay/TCP. Sem isso, qualquer ajuste
+    // de transporte e chute.
+    const nominated = pairs.find((x) => x.nominated)
+      || pairs.find((x) => x.state === 'succeeded');
+    if (nominated) {
+      const local = byId.get(nominated.localCandidateId) || {};
+      state.lkTransport = {
+        localType: local.candidateType || '?',
+        protocol: local.protocol || '?',
+        relayProtocol: local.relayProtocol || '',
+        jitterBufferMs: state.lkTransport
+          ? state.lkTransport.jitterBufferMs : null,
+        at: Date.now()
+      };
+    }
     if (ownRttMs !== null) {
       updateConnectionQuality('__me', { rttMs: ownRttMs });
     }
@@ -5571,6 +5606,15 @@ async function pollLiveKitMicStats() {
             if (typeof item.packetsLost === 'number') packetsLost = item.packetsLost;
             if (typeof item.packetsReceived === 'number') {
               packetsReceived = item.packetsReceived;
+            }
+            if (typeof item.jitterBufferDelay === 'number'
+                && typeof item.jitterBufferEmittedCount === 'number'
+                && item.jitterBufferEmittedCount > 0) {
+              const jbMs = Math.round((item.jitterBufferDelay
+                / item.jitterBufferEmittedCount) * 1000);
+              if (state.lkTransport) state.lkTransport.jitterBufferMs = jbMs;
+              else state.lkTransport = { localType: '?', protocol: '?',
+                relayProtocol: '', jitterBufferMs: jbMs, at: Date.now() };
             }
           }
           if (item.type === 'candidate-pair') pairs2.push(item);
@@ -5607,6 +5651,58 @@ function renderOwnConnectionQuality() {
     + (typeof quality.rttMs === 'number' ? ' · ping ' + quality.rttMs + ' ms' : '')
     + (typeof quality.lossPct === 'number' ? ' · perda ' + quality.lossPct + '%' : '');
 }
+async function promoteLobbyToCall(group, aborted) {
+  const room = state.lkRoom;
+  if (!room) return false;
+  const startedAt = Date.now();
+  try {
+    showStartStatus('Entrando na call…');
+    const existingMicTrack = state.micStream && state.micStream.getAudioTracks
+      ? state.micStream.getAudioTracks()[0] : null;
+    if (!existingMicTrack || existingMicTrack.readyState !== 'live'
+        || existingMicTrack.muted
+        || (!state.muted && !existingMicTrack.enabled)) {
+      state.micStream = await getMic();
+    }
+    if (aborted && aborted()) return false;
+    if (state.lkLobbyHeartbeat) clearInterval(state.lkLobbyHeartbeat);
+    state.lkLobbyHeartbeat = null;
+    state.lkLobby = false;
+    state.lkLobbyCode = '';
+    state.transportMode = 'livekit';
+    state.lkStatus = 'conectado';
+    state.isHost = false;
+    state.groupHostId = null;
+    state.groupDiscoveryState = 'other';
+    state.lkMicPublication = null;
+    await ensureLiveKitMicPublication(state.micStream, 'promocao lobby');
+    if (aborted && aborted()) return false;
+    const remotes = room.remoteParticipants
+      ? Array.from(room.remoteParticipants.values()) : [];
+    for (const participant of remotes) lkScanRemoteParticipant(participant);
+    finishJoin();
+    sendState();
+    broadcastProfile();
+    broadcastGroupIdentity();
+    state.lkEntryMs = Date.now() - startedAt;
+    addLogMessage('Entrou na call reaproveitando a conexao da sala ('
+      + state.lkEntryMs + ' ms, sem reconectar).', false);
+    renderLiveKitSettingsStatus();
+    return true;
+  } catch (err) {
+    // Promocao falhou: derruba o lobby e deixa a entrada normal
+    // completa tentar (token + conexao nova) em seguida.
+    addLogMessage('Reaproveitar a conexao da sala falhou ('
+      + ((err && err.message) || err) + '); entrando pelo caminho completo.', true);
+    try { room.disconnect(); } catch (e) {}
+    if (state.lkRoom === room) lkResetState();
+    state.lkConnecting = true; // entrada completa continua em curso
+    state.lkLobby = false;
+    state.lkLobbyCode = '';
+    state.joined = false;
+    return false;
+  }
+}
 async function enterLiveKit(group, channel, callCode) {
   const cfg = liveKitConfig();
   if (!cfg.configured) return false;
@@ -5624,6 +5720,14 @@ async function enterLiveKit(group, channel, callCode) {
     + '-' + randomSuffix(8);
   let room = null;
   try {
+    // Promocao lobby -> call reaproveitando a conexao ja aberta na
+    // mesma sala: sem pedir token, sem renegociar ICE/TURN. So
+    // publica o microfone e assina as vozes. Se algo falhar aqui,
+    // cai para a entrada normal completa abaixo.
+    if (state.lkLobby && state.lkRoom && state.lkLobbyCode === group.code) {
+      const promoted = await promoteLobbyToCall(group, aborted);
+      if (promoted) { state.lkConnecting = false; return true; }
+    }
     showStartStatus('Pedindo passe de entrada ao Worker…');
     const token = await fetchLiveKitToken(cfg, roomName, identity, state.myName);
     if (aborted()) throw Object.assign(
@@ -5755,7 +5859,7 @@ async function enterLiveKit(group, channel, callCode) {
     });
     showStartStatus('Conectando ao servidor (LiveKit)…');
     await Promise.race([
-      room.connect(cfg.livekitUrl, token),
+      room.connect(cfg.livekitUrl, token, { autoSubscribe: false }),
       new Promise((resolve, reject) => setTimeout(
         () => reject(new Error('o servidor demorou demais para responder')),
         20000))
@@ -5869,8 +5973,10 @@ async function connectLiveKitLobby(group) {
     room.on(RE.ParticipantConnected, (participant) => {
       lkScanRemoteParticipant(participant);
       setTimeout(() => {
-        if (!state.lkLobby) return;
+        if (!state.lkLobby && !state.joined) return;
         const id = String(participant.identity || '');
+        lkScanRemoteParticipant(participant);
+        flushPendingRemoteVoice();
         sendState();
         if (id) {
           sendProfileTo(id);
@@ -5893,7 +5999,33 @@ async function connectLiveKitLobby(group) {
     room.on(RE.TrackPublished, lkHandleTrackPublished);
     room.on(RE.TrackUnpublished, lkHandleTrackUnpublished);
     room.on(RE.TrackSubscribed, lkHandleTrackSubscribed);
+    room.on(RE.TrackUnsubscribed, (track, publication, participant) => {
+      if (!participant || !participant.identity) return;
+      const identity2 = String(participant.identity);
+      if (publication
+          && publication.source === LK.Track.Source.Microphone) {
+        state.lkPendingVoice.delete(identity2);
+        const audio = document.querySelector(
+          'audio[data-voice-for="' + CSS.escape(identity2) + '"]');
+        if (audio) { audio.srcObject = null; audio.remove(); }
+      }
+      if (publication
+          && publication.source === LK.Track.Source.ScreenShare) {
+        const tracks = state.lkRemoteScreenTracks.get(identity2) || {};
+        delete tracks.video;
+        state.lkRemoteScreenTracks.set(identity2, tracks);
+      }
+    });
     room.on(RE.DataReceived, lkHandleDataBytes);
+    room.on(RE.ActiveSpeakersChanged, (speakers) => {
+      state.lkSpeakingIds = new Set((speakers || [])
+        .map((sp) => String(sp.identity || '')));
+      for (const [id, part] of state.participants) {
+        const speaking = part.inCall !== false && state.lkSpeakingIds.has(id);
+        state.remoteAudioLevel.set(id, speaking ? 0.5 : 0);
+        if (speaking) part.lastMediaAt = Date.now();
+      }
+    });
     room.on(RE.TrackMuted, (publication, participant) => {
       if (!participant || !participant.identity) return;
       if (publication
@@ -5910,8 +6042,17 @@ async function connectLiveKitLobby(group) {
         if (part) { part.muted = false; renderParticipants(); }
       }
     });
+    room.on(RE.Reconnecting, () => {
+      if (!state.joined) return;
+      addLogMessage('Modo servidor (LiveKit): conexão caiu, '
+        + 'tentando reconectar sozinho…', true);
+      showBanner('Conexão com o servidor caiu. Reconectando…');
+    });
     room.on(RE.Reconnected, () => {
-      if (!state.lkLobby) return;
+      if (!state.lkLobby && !state.joined) return;
+      addLogMessage('Modo servidor (LiveKit): reconectado.', false);
+      showBanner('');
+      broadcastCallClaim();
       sendState();
       broadcastProfile();
       state.rosterSentHash = '';
@@ -5919,7 +6060,18 @@ async function connectLiveKitLobby(group) {
       requestMemberRoster();
     });
     room.on(RE.Disconnected, () => {
-      if (!state.lkLobby || state.lkRoom !== room) return;
+      if (state.lkRoom !== room) return;
+      if (!state.lkLobby) {
+        // Conexao promovida para a call caiu de vez.
+        if (state.transportMode !== 'livekit' || state.leaving
+            || !state.joined) return;
+        addLogMessage('Modo servidor (LiveKit): desconectado do '
+          + 'servidor. Saindo da sessão para você poder entrar de novo.', true);
+        showBanner('Desconectado do servidor (LiveKit). Clique em '
+          + 'Entrar na call para tentar de novo.');
+        leaveCall();
+        return;
+      }
       state.lkLobby = false;
       state.lkLobbyCode = '';
       if (state.lkLobbyHeartbeat) clearInterval(state.lkLobbyHeartbeat);
@@ -5930,7 +6082,7 @@ async function connectLiveKitLobby(group) {
       scheduleLiveKitLobby(15000);
     });
     await Promise.race([
-      room.connect(cfg.livekitUrl, token),
+      room.connect(cfg.livekitUrl, token, { autoSubscribe: false }),
       new Promise((resolve, reject) => setTimeout(
         () => reject(new Error('lobby timeout')), 20000))
     ]);
@@ -9849,7 +10001,12 @@ function playRemoteVoice(remoteId, stream) {
   // playout segurando a voz de quem fala.
   try {
     const tracks = stream && stream.getAudioTracks ? stream.getAudioTracks() : [];
-    for (const t of tracks) { try { t.playoutDelayHint = 0; } catch (e) {} }
+    for (const t of tracks) {
+      try { t.playoutDelayHint = 0; } catch (e) {}
+      // Chrome: segura o jitter buffer da voz pequeno (delay
+      // menor; o adaptativo cresce sob TCP e atrasa a conversa).
+      try { t.jitterBufferTarget = 50; } catch (e) {}
+    }
   } catch (e) {}
   if (audio.srcObject !== stream) audio.srcObject = stream;
   const playPromise = audio.play();
@@ -12552,7 +12709,7 @@ function openSettings(section) {
   $('compact-members-input').checked = !!settings.compactMembers;
   if ($('about-version')) {
     $('about-version').textContent = 'Call do Rato ' + (state.appVersion || '1.7.42')
-      + ' — voz + tela até 4K numa sala geral, conta opcional. Versão do site: sem instalar nada.';
+      + ' — voz + tela até 4K numa sala geral, sem login: só o convite. Versão do site: sem instalar nada.';
   }
   renderOwnPanel();
   renderProfilePreview();
@@ -12565,7 +12722,7 @@ function openSettings(section) {
 function showSettingsSection(section) {
   if (section !== 'voz') stopMicTest();
   hideAllPasswords(); // trocar de aba sempre volta a ocultar
-  for (const name of ['perfil', 'conta', 'voz', 'servidor', 'aparencia', 'sobre']) {
+  for (const name of ['perfil', 'voz', 'servidor', 'aparencia', 'sobre']) {
     const pane = $('settings-section-' + name);
     if (pane) pane.hidden = name !== section;
   }
@@ -13847,7 +14004,12 @@ async function enterGroup(group, channelId) {
     const saved = groups.find((g) => g.code === group.code);
     if (saved) { saved.lastUsedAt = Date.now(); saveGroups(groups); group = saved; }
   } catch (e) {}
-  stopLiveKitLobby();
+  // Web 2.0 desempenho: lobby conectado na MESMA sala nao e
+  // derrubado; enterLiveKit promove a conexao existente para a
+  // call (sem token novo, sem ICE novo, entrada quase instantanea).
+  if (!(state.lkLobby && state.lkRoom && state.lkLobbyCode === group.code)) {
+    stopLiveKitLobby();
+  }
   const channel = voiceChannelById(group, 'geral');
   const callCode = effectiveCallCode(group.code, channel.id);
   showStartError('');
@@ -14917,6 +15079,15 @@ async function buildDiagnosticsText() {
       + ', nivel enviado servidor=' + state.lkMicStats.audioLevel
       + (state.lkMicPublishError
         ? ', erro=' + state.lkMicPublishError : ''));
+    const tr = state.lkTransport;
+    lines.push('  transporte LiveKit: candidato local='
+      + (tr ? tr.localType : '?')
+      + ', protocolo=' + (tr ? tr.protocol : '?')
+      + (tr && tr.relayProtocol ? ', relay=' + tr.relayProtocol : '')
+      + ', jitter buffer voz=' + (tr && tr.jitterBufferMs !== null
+        && tr.jitterBufferMs !== undefined ? tr.jitterBufferMs + 'ms' : '?')
+      + ', tempo de entrada=' + (state.lkEntryMs !== null
+        && state.lkEntryMs !== undefined ? state.lkEntryMs + 'ms' : '?'));
   }
   lines.push('Meu microfone silenciado: ' + (state.muted ? 'sim' : 'não'));
   lines.push('Ouvir silenciado (deafen): ' + (state.deafened ? 'sim' : 'não'));
@@ -15910,7 +16081,8 @@ function accountBaseUrl() {
   const cfg = liveKitConfig();
   return cfg.workerUrl || '';
 }
-function accountSession() {
+function accountSession() { return null; /* web sem login */ }
+function accountSessionDesktopIgnorada() {
   if (state.account) return state.account;
   try {
     const parsed = JSON.parse(localStorage.getItem(ACCOUNT_KEY) || 'null');
@@ -16638,7 +16810,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (initialGroup) schedulePresenceProbe(initialGroup, 400);
   scheduleLiveKitLobby(700);
   initHostModeFromSavedGroups();
-  initAccount();
+  try { localStorage.removeItem('calltela-account-v1'); } catch (e) {} /* web sem login: sem initAccount */
 
   const bind = (id, event, handler) => {
     const el = $(id);

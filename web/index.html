@@ -110,7 +110,6 @@
       </div>
       <div class="topbar-actions">
         <span id="own-connection-quality" class="own-conn-quality" hidden></span>
-        <button id="account-btn" class="btn btn-small account-top-btn" type="button" title="Conta (opcional): entrar para sincronizar perfil, sala e soundboard"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span id="account-btn-label">Entrar</span></button>
         <button id="copy-code-btn" class="icon-btn topbar-icon-btn btn-invite" type="button" title="Copiar convite" aria-label="Copiar convite"><svg class="ic" aria-hidden="true"><use href="#i-link"></use></svg></button>
         <button id="copy-diagnostics-btn" class="icon-btn topbar-icon-btn" type="button" title="Copiar diagnóstico (sem IPs nem senhas)" aria-label="Copiar diagnóstico"><svg class="ic" aria-hidden="true"><use href="#i-activity"></use></svg></button>
       </div>
@@ -128,7 +127,6 @@
         <div class="welcome-actions">
           <button id="welcome-add-group-btn" class="btn btn-green" type="button">Entrar com convite</button>
         </div>
-        <p class="privacy">Conta é opcional: sem entrar, tudo funciona como sempre neste computador. Entrando, seu perfil, sala e soundboard sincronizam.</p>
       </div>
 
       <div id="group-overview" class="group-clean-view" hidden>
@@ -257,7 +255,6 @@
       </button>
       <input id="settings-search" type="text" placeholder="Buscar" autocomplete="off">
       <button class="settings-nav-btn" data-settings-section="perfil" type="button"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span>Perfil</span></button>
-      <button class="settings-nav-btn" data-settings-section="conta" type="button"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span>Conta</span></button>
       <button class="settings-nav-btn" data-settings-section="voz" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg><span>Voz e vídeo</span></button>
       <button class="settings-nav-btn" data-settings-section="servidor" type="button"><svg class="ic" aria-hidden="true"><use href="#i-server"></use></svg><span>Servidor (LiveKit)</span></button>
       <button class="settings-nav-btn" data-settings-section="aparencia" type="button"><svg class="ic" aria-hidden="true"><use href="#i-palette"></use></svg><span>Aparência</span></button>
@@ -309,60 +306,7 @@
         <div class="modal-actions">
           <button id="profile-save-btn" class="btn btn-primary" type="button">Salvar perfil</button>
         </div>
-      </section>
-
-      <section id="settings-section-conta" class="settings-section" hidden>
-        <h2>Conta</h2>
-        <p class="modal-note">A conta é <strong>opcional</strong>: sem entrar, você usa o Call do Rato como sempre, com a mesma sala e o mesmo convite. Entrando, seu perfil, o convite da sala e os áudios do soundboard ficam salvos na conta e aparecem nos outros aparelhos.</p>
-        <p class="modal-note" id="account-status" role="status"></p>
-        <div id="account-logged-out">
-          <label for="account-username-input">Usuário</label>
-          <input id="account-username-input" type="text" maxlength="30" placeholder="Ex.: carllos" autocomplete="username" spellcheck="false">
-          <label for="account-email-input">E-mail (opcional, só para criar conta)</label>
-          <input id="account-email-input" type="email" maxlength="120" placeholder="voce@exemplo.com" autocomplete="email" spellcheck="false">
-          <label for="account-password-input">Senha</label>
-          <div class="password-field">
-            <input id="account-password-input" type="password" maxlength="200" placeholder="Sua senha" autocomplete="current-password">
-            <button id="account-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <div class="modal-actions modal-actions-left">
-            <button id="account-login-btn" class="btn btn-primary btn-small" type="button">Entrar</button>
-            <button id="account-register-btn" class="btn btn-small" type="button">Criar conta</button>
-            <button id="account-google-btn" class="btn btn-small" type="button">Entrar com Google</button>
-          </div>
-          <p class="modal-note">Ao entrar pela primeira vez, o que já está neste PC (perfil, sala e soundboard) sobe para a conta sem apagar nada.</p>
-        </div>
-        <div id="account-logged-in" hidden>
-          <p class="modal-note" id="account-who"></p>
-          <div class="modal-actions modal-actions-left">
-            <button id="account-google-link-btn" class="btn btn-small" type="button">Vincular Google</button>
-            <button id="account-sync-now-btn" class="btn btn-small" type="button">Sincronizar agora</button>
-            <button id="account-force-push-btn" class="btn btn-small" type="button" title="Se outro aparelho colocou outro perfil na conta, este botão republica o perfil e a sala deste PC por cima (os áudios dos dois lados são mantidos)">Enviar perfil deste PC para a conta</button>
-            <button id="account-logout-btn" class="btn btn-small" type="button">Sair da conta</button>
-          </div>
-          <h3>Trocar senha</h3>
-          <label for="account-current-password-input">Senha atual</label>
-          <div class="password-field">
-            <input id="account-current-password-input" type="password" maxlength="200" autocomplete="current-password">
-            <button id="account-current-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <label for="account-new-password-input">Nova senha</label>
-          <div class="password-field">
-            <input id="account-new-password-input" type="password" maxlength="200" autocomplete="new-password">
-            <button id="account-new-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <label for="account-new-password2-input">Repita a nova senha</label>
-          <div class="password-field">
-            <input id="account-new-password2-input" type="password" maxlength="200" autocomplete="new-password">
-            <button id="account-new-password2-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-          </div>
-          <div class="modal-actions modal-actions-left">
-            <button id="account-password-btn" class="btn btn-primary btn-small" type="button">Trocar senha</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="settings-section-voz" class="settings-section" hidden>
+      </section><section id="settings-section-voz" class="settings-section" hidden>
         <h2>Voz e vídeo</h2>
         <div class="settings-two-cols">
           <div>
@@ -549,7 +493,6 @@
         <h2>Sobre</h2>
         <img class="brand-logo brand-logo-about" src="logo-rato.png" alt="Logo do Call do Rato">
         <p class="modal-note" id="about-version">Call do Rato</p>
-        <p class="modal-note">Conta opcional em Configurações &gt; Conta. Sem entrar, perfil, sala e configurações ficam só neste computador.</p>
         <div class="modal-actions modal-actions-left">
           <button id="settings-check-update-btn" class="btn btn-small" type="button">Verificar atualizações</button>
           <button id="settings-diagnostics-btn" class="btn btn-small" type="button">Copiar diagnóstico</button>

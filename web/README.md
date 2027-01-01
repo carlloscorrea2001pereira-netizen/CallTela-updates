@@ -2,14 +2,23 @@
 
 O Call do Rato como site: a tropa abre o link no navegador
 (Chrome ou Edge no computador), cola o convite uma vez e entra na
-mesma Sala Geral do programa e do celular. Sem instalar nada.
+mesma Sala Geral. Sem instalar nada e sem login.
 
 ## Como funciona
 
 - Mesma base de sempre: servidor LiveKit no PC do Carllos (precisa
-  estar ligado, igual ao programa), mesmo convite, mesmo login
-  (Google ou usuário local), mesmo chat, membros, voz, transmissão
-  de tela, soundboard, perfil e configurações.
+  estar ligado), mesmo convite, mesmo chat, membros, voz,
+  transmissão de tela, soundboard, perfil e configurações.
+- SEM LOGIN (web-2.0.0, decisão do Carllos): nada de conta,
+  Google ou vincular login. Entrada só com o convite guardado no
+  navegador; nome/perfil/soundboard ficam locais neste navegador.
+- Desempenho: entrar na call reaproveita a conexão já aberta da
+  sala (promoção lobby -> call, sem reconectar); diagnóstico
+  mostra o caminho real da mídia (candidato/protocolo/relay e
+  jitter buffer da voz); em relay/TCP o teto inicial da tela é
+  menor para não encher a fila e atrasar a voz. Para tirar o
+  TCP do caminho, ver a seção de UDP (playit.gg) no
+  GUIA-SERVIDOR-PC.md do pacote do servidor.
 - O convite nunca vai no código do site nem no link: cada pessoa
   cola o convite na tela uma vez e ele fica guardado no navegador
   dela.
