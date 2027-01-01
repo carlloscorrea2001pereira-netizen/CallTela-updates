@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; worker-src 'self' blob:; style-src 'self'; img-src 'self' data: blob: https:; media-src 'self' blob: mediastream:; connect-src 'self' https: wss: stun: turn:">
+<title>Call do Rato</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Call do Rato no navegador: voz, transmissão de tela, chat e soundboard da tropa, sem instalar nada.">
+<link rel="icon" href="logo-rato.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
+<symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></symbol>
+<symbol id="i-mic-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9v3a3 3 0 0 0 5.1 2.1M15 10V5a3 3 0 0 0-5.9-.7"/><path d="M5 10a7 7 0 0 0 11.5 5.2M19 10a7 7 0 0 1-.4 2.4M12 19v3M3 3l18 18"/></symbol>
+<symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="2"/><rect x="17" y="14" width="4" height="7" rx="2"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-phone-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 13.3a14 14 0 0 0 3 3l2.4-2.4a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3.2 3.2 2 2 0 0 1 5.2 1.2h3a2 2 0 0 1 2 2c0 .9.2 1.8.5 2.6a2 2 0 0 1-.5 2.1z" transform="translate(0 1) scale(.92)"/><path d="M3 3l18 18"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7-7.1L11.4 5.6"/><path d="M14 10a5 5 0 0 0-7.1 0L4.1 12.8a5 5 0 0 0 7 7.1l1.5-1.5"/></symbol>
+<symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 3v6h-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.2A9.8 9.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3 3.9M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 7 10 7c1.5 0 2.9-.3 4.1-.9"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L8 20l-5 1 1-5z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></symbol>
+<symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 3-3 6-3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l1 7 3 3H5l3-3z"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-reply" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17l-5-5 5-5M4 12h9a7 7 0 0 1 7 7v1"/></symbol>
+<symbol id="i-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9 14h6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+</defs></svg>
+<div id="app-shell">
+  <!-- Barra lateral da Sala Geral -->
+  <aside id="sidebar">
+    <div id="group-banner-strip"></div>
+    <header class="room-header">
+      <img class="brand-mark" src="logo-rato.png" alt="">
+      <div class="room-header-text">
+        <div class="room-title" id="room-title">Sala Geral</div>
+        <div class="room-code-line"><strong id="room-code-label">Sala única</strong></div>
+      </div>
+      <button id="group-edit-gear-btn" class="icon-btn room-header-gear" type="button" title="Sala Geral: foto, banner e manter online" aria-label="Editar Sala Geral" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+    </header>
+
+    <nav class="sidebar-nav" aria-label="Canais">
+    <div class="sidebar-section-title">Canais de texto</div>
+    <button id="text-channel-btn" class="channel-row active" type="button">
+      <span class="channel-hash"><svg class="ic" aria-hidden="true"><use href="#i-hash"></use></svg></span><span class="channel-name">geral</span>
+    </button>
+    <button id="logs-channel-btn" class="channel-row" type="button">
+      <span class="channel-hash"><svg class="ic" aria-hidden="true"><use href="#i-list"></use></svg></span><span class="channel-name">logs</span>
+      <span id="logs-error-badge" class="channel-badge" hidden>!</span>
+    </button>
+    </nav>
+
+    <div class="sidebar-section-head">
+      <div class="sidebar-section-title">Canal de voz</div>
+    </div>
+    <div id="voice-channel-list"></div>
+    <p id="voice-empty-note" class="sidebar-note">Verificando quem está na call…</p>
+    <button id="presence-refresh-btn" class="btn btn-small btn-presence-refresh" type="button" title="Verificar de novo quem está na call, sem entrar"><svg class="ic" aria-hidden="true"><use href="#i-refresh"></use></svg><span>Atualizar quem está na call</span></button>
+
+    <button id="reopen-group-btn" class="btn btn-small btn-diagnostics" title="Reabrir a entrada da sala para quem tem o convite poder entrar" hidden>Reabrir entrada da sala</button>
+
+    <!-- Painel do próprio usuário -->
+    <div id="own-user-panel">
+      <div class="own-panel-row">
+        <button id="own-profile-btn" class="own-profile" type="button" title="Ver meu perfil">
+          <span id="own-avatar" class="own-avatar-wrap"><span id="own-status-dot" class="own-status-dot presence-online" title="Online"></span></span>
+        </button>
+        <button id="user-mute-btn" class="icon-btn" type="button" title="Silenciar / ativar microfone" aria-label="Silenciar / ativar microfone"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg></button>
+        <span id="own-mic-level" class="own-mic-level" hidden title="Nível do microfone enviado para a call"><span id="own-mic-level-bar"></span></span>
+        <button id="user-deafen-btn" class="icon-btn" type="button" title="Silenciar tudo o que você ouve" aria-label="Silenciar tudo o que você ouve"><svg class="ic" aria-hidden="true"><use href="#i-headphones"></use></svg></button>
+        <button id="settings-btn" class="icon-btn" type="button" title="Configurações" aria-label="Configurações"><svg class="ic" aria-hidden="true"><use href="#i-gear"></use></svg></button>
+      </div>
+      <div id="call-actions" hidden>
+        <button id="share-btn" class="panel-action-btn" type="button" title="Transmitir sua tela em até 4K">
+          <svg class="ic" aria-hidden="true"><use href="#i-screen"></use></svg><span id="share-label">Transmitir tela</span>
+        </button>
+        <button id="soundboard-btn" class="panel-action-btn" type="button" title="Soundboard: sons curtos para todo mundo na call">
+          <svg class="ic" aria-hidden="true"><use href="#i-music"></use></svg><span>Soundboard</span>
+        </button>
+        <button id="leave-btn" class="panel-action-btn panel-leave" type="button" title="Sair da call">
+          <svg class="ic" aria-hidden="true"><use href="#i-phone-off"></use></svg><span>Sair</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Área principal -->
+  <main id="main-area">
+    <header id="main-topbar">
+      <div class="topbar-title-wrap">
+        <div id="main-channel-title">Sala Geral</div>
+        <span id="topbar-online" class="topbar-online" hidden></span>
+      </div>
+      <div class="topbar-actions">
+        <span id="own-connection-quality" class="own-conn-quality" hidden></span>
+        <button id="account-btn" class="btn btn-small account-top-btn" type="button" title="Conta (opcional): entrar para sincronizar perfil, sala e soundboard"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span id="account-btn-label">Entrar</span></button>
+        <button id="copy-code-btn" class="icon-btn topbar-icon-btn btn-invite" type="button" title="Copiar convite" aria-label="Copiar convite"><svg class="ic" aria-hidden="true"><use href="#i-link"></use></svg></button>
+        <button id="copy-diagnostics-btn" class="icon-btn topbar-icon-btn" type="button" title="Copiar diagnóstico (sem IPs nem senhas)" aria-label="Copiar diagnóstico"><svg class="ic" aria-hidden="true"><use href="#i-activity"></use></svg></button>
+      </div>
+    </header>
+
+    <p id="start-error" class="error main-alert" role="alert" hidden></p>
+    <p id="start-status" class="status main-alert" hidden></p>
+
+    <!-- Início / visão do grupo (fora da call) -->
+    <section id="start-screen">
+      <div id="welcome-empty" class="welcome-card">
+        <div class="logo" aria-hidden="true"><img class="brand-logo" src="logo-rato.png" alt=""></div>
+        <h1>Bem-vindo ao Call do Rato</h1>
+        <p>Call de voz e transmissão de tela em até 4K, numa sala só para a tropa inteira.</p>
+        <div class="welcome-actions">
+          <button id="welcome-add-group-btn" class="btn btn-green" type="button">Entrar com convite</button>
+        </div>
+        <p class="privacy">Conta é opcional: sem entrar, tudo funciona como sempre neste computador. Entrando, seu perfil, sala e soundboard sincronizam.</p>
+      </div>
+
+      <div id="group-overview" class="group-clean-view" hidden>
+        <div class="overview-head"><img class="brand-mark brand-mark-lg" src="logo-rato.png" alt="">
+          <div><div class="overview-title">Sala Geral</div>
+          <p id="group-overview-note">Quem tem o convite pode entrar na call quando quiser.</p></div>
+        </div>
+        <div class="welcome-actions">
+          <button id="group-overview-enter-btn" class="btn btn-green btn-big-inline" type="button">Entrar na call</button>
+          <button id="invite-btn" class="btn btn-primary btn-big-inline" type="button">Entrar com convite</button>
+        </div>
+        <p class="privacy">Recebeu um convite de outra sala? Use <strong>Entrar com convite</strong> — ela vira a sua Sala Geral.</p>
+      </div>
+    </section>
+
+    <!-- Call: palco em grade com quem está na call; com live, a
+         transmissão tem prioridade no palco. -->
+    <section id="call-screen" hidden>
+      <div id="call-banner" role="alert" hidden></div>
+      <div id="call-content">
+        <div id="stage-area" hidden>
+          <div id="call-stage-grid" hidden></div>
+          <div id="stage" hidden>
+            <div id="focused-share"></div>
+            <div id="share-thumbs"></div>
+          </div>
+        </div>
+
+        <div class="chat-box">
+          <div class="chat-channel-head">
+            <div class="sidebar-section-title" id="chat-channel-title"># geral</div>
+            <label class="chat-search-wrap"><svg class="ic ic-sm" aria-hidden="true"><use href="#i-search"></use></svg><input id="chat-search-input" type="text" placeholder="Buscar no chat" autocomplete="off"></label>
+            <button id="clear-history-btn" class="btn btn-small" type="button" title="Apaga o histórico de conversa salvo neste PC">Limpar histórico</button>
+            <button id="clear-logs-btn" class="btn btn-small" type="button" hidden>Limpar logs</button>
+          </div>
+          <div id="pinned-bar" class="pinned-bar" hidden></div>
+          <div id="chat-messages"></div>
+          <div id="log-messages" hidden></div>
+          <div id="reply-bar" class="reply-bar" hidden></div>
+          <div id="soundboard-panel" class="soundboard-panel" hidden></div>
+          <div class="chat-row" id="chat-input-row">
+            <input id="chat-input" type="text" maxlength="500" placeholder="Mensagem para a sala…" autocomplete="off">
+            <button id="chat-send-btn" class="btn btn-small btn-primary chat-send-btn" type="button" aria-label="Enviar mensagem"><svg class="ic" aria-hidden="true"><use href="#i-send"></use></svg><span>Enviar</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lista de membros -->
+  <aside id="member-list-panel">
+    <div class="member-panel-head"><div class="sidebar-section-title" id="member-list-title">Membros</div></div>
+    <ul id="member-list"></ul>
+    <p id="member-list-note" class="sidebar-note"></p>
+  </aside>
+</div>
+
+<!-- Modal: entrar com convite / Sala Geral -->
+<div id="group-modal" class="modal" hidden>
+  <div class="modal-card">
+    <button class="modal-close" data-close-modal="group-modal" type="button" title="Fechar" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <h2 id="group-modal-title">Entrar com convite</h2>
+    <div class="modal-tabs">
+      <button id="group-tab-add" class="modal-tab" type="button">Entrar com convite</button>
+      <button id="group-tab-edit" class="modal-tab" type="button">Sala Geral</button>
+    </div>
+
+    <div id="group-pane-add" hidden>
+      <label for="group-invite-input">Convite da Sala Geral</label>
+      <input id="group-invite-input" type="text" placeholder="Cole o convite inteiro ou só o código" autocomplete="off" spellcheck="false">
+      <p class="modal-note">Essa sala vira a sua <strong>Sala Geral</strong> e você entra direto na call dela. Quem tiver o convite consegue entrar.</p>
+      <div class="modal-actions">
+        <button id="add-group-btn" class="btn btn-green group-action-btn" type="button">Entrar na call</button>
+      </div>
+    </div>
+
+    <div id="group-pane-edit" hidden>
+      <label for="group-edit-name-input">Nome da sala</label>
+      <input id="group-edit-name-input" type="text" maxlength="40" value="Sala Geral" disabled>
+      <span class="field-label" id="group-accent-input-label">Cor da sala</span>
+      <div class="color-picker" data-color-picker="group-accent-input" role="group" aria-labelledby="group-accent-input-label">
+        <input id="group-accent-input" type="hidden" value="#5865f2">
+        <div class="color-picker-top">
+          <span class="color-preview" data-color-preview aria-hidden="true"><span data-color-initials></span></span>
+          <span class="color-preview-text"><strong data-color-name>Prévia da sala</strong><small>Toque numa cor ou digite o código</small></span>
+          <span class="color-hex-wrap"><span aria-hidden="true">#</span><input class="color-hex" data-color-hex type="text" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Código hexadecimal da cor"></span>
+        </div>
+        <div class="color-area" data-color-area tabindex="0" role="slider" aria-label="Área de cor: arraste a bolinha para escolher o tom"><span class="color-thumb" data-color-thumb></span></div>
+        <div class="color-hue" data-color-hue tabindex="0" role="slider" aria-label="Matiz da cor: arraste para mudar a cor base"><span class="color-hue-thumb" data-color-hue-thumb></span></div>
+        <div class="color-swatches" data-color-swatches role="listbox" aria-label="Cores prontas"></div>
+        <p class="color-hex-hint" data-color-hint hidden>Use um código como #7c5cff.</p>
+      </div>
+      <div class="modal-actions modal-actions-left">
+        <label class="btn btn-small file-btn">Foto da sala
+          <input id="group-icon-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </label>
+        <button id="group-icon-remove-btn" class="btn btn-small" type="button">Remover foto</button>
+        <label class="btn btn-small file-btn">Banner da sala
+          <input id="group-banner-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+        </label>
+        <button id="group-banner-remove-btn" class="btn btn-small" type="button">Remover banner</button>
+      </div>
+      <h3>Manter sala online</h3>
+      <label class="check-label" for="group-keep-online-input">
+        <input id="group-keep-online-input" type="checkbox"> Manter a Sala Geral online neste PC
+      </label>
+      <p class="modal-note">Este PC fica mutado no canal <strong>Geral</strong> segurando a entrada da sala, enquanto estiver ligado com o Call do Rato aberto.</p>
+      <p class="modal-note" id="group-identity-note">Foto, banner e cor da sala aparecem iguais para todo mundo na call.</p>
+      <div class="modal-actions">
+        <button id="group-edit-save-btn" class="btn btn-primary" type="button">Salvar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: configurações -->
+<div id="settings-modal" class="modal" hidden>
+  <div class="settings-card">
+    <aside class="settings-nav">
+      <button id="settings-profile-head" class="settings-profile-head" type="button">
+        <span id="settings-avatar"></span>
+        <span class="own-names">
+          <span id="settings-display-name">Seu nome</span>
+          <span class="settings-edit-link">Editar perfil</span>
+        </span>
+      </button>
+      <input id="settings-search" type="text" placeholder="Buscar" autocomplete="off">
+      <button class="settings-nav-btn" data-settings-section="perfil" type="button"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span>Perfil</span></button>
+      <button class="settings-nav-btn" data-settings-section="conta" type="button"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg><span>Conta</span></button>
+      <button class="settings-nav-btn" data-settings-section="voz" type="button"><svg class="ic" aria-hidden="true"><use href="#i-mic"></use></svg><span>Voz e vídeo</span></button>
+      <button class="settings-nav-btn" data-settings-section="servidor" type="button"><svg class="ic" aria-hidden="true"><use href="#i-server"></use></svg><span>Servidor (LiveKit)</span></button>
+      <button class="settings-nav-btn" data-settings-section="aparencia" type="button"><svg class="ic" aria-hidden="true"><use href="#i-palette"></use></svg><span>Aparência</span></button>
+      <button class="settings-nav-btn" data-settings-section="sobre" type="button"><svg class="ic" aria-hidden="true"><use href="#i-info"></use></svg><span>Sobre</span></button>
+    </aside>
+
+    <div class="settings-main">
+      <button class="modal-close" data-close-modal="settings-modal" type="button" title="Fechar (Esc)" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+
+      <section id="settings-section-perfil" class="settings-section">
+        <h2>Perfil</h2>
+        <div class="profile-preview" id="profile-preview"></div>
+        <label for="name-input">Nome de exibição</label>
+        <input id="name-input" type="text" maxlength="30" placeholder="Ex.: Carllos" autocomplete="off">
+        <label for="profile-handle-input">Nome de usuário (@)</label>
+        <input id="profile-handle-input" type="text" maxlength="30" placeholder="Ex.: haku_01" autocomplete="off" spellcheck="false">
+        <label for="profile-presence-select">Presença (bolinha que os outros veem)</label>
+        <select id="profile-presence-select" class="mic-select">
+          <option value="online">Online</option>
+          <option value="away">Ausente</option>
+          <option value="dnd">Não perturbe</option>
+        </select>
+        <label for="profile-status-input">Status (texto)</label>
+        <input id="profile-status-input" type="text" maxlength="60" placeholder="Ex.: jogando, ouvindo música…" autocomplete="off">
+        <span class="field-label" id="profile-accent-input-label">Cor do avatar (sem foto)</span>
+      <div class="color-picker" data-color-picker="profile-accent-input" role="group" aria-labelledby="profile-accent-input-label">
+        <input id="profile-accent-input" type="hidden" value="#5865f2">
+        <div class="color-picker-top">
+          <span class="color-preview" data-color-preview aria-hidden="true"><span data-color-initials></span></span>
+          <span class="color-preview-text"><strong data-color-name>Prévia do avatar</strong><small>Toque numa cor ou digite o código</small></span>
+          <span class="color-hex-wrap"><span aria-hidden="true">#</span><input class="color-hex" data-color-hex type="text" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Código hexadecimal da cor"></span>
+        </div>
+        <div class="color-area" data-color-area tabindex="0" role="slider" aria-label="Área de cor: arraste a bolinha para escolher o tom"><span class="color-thumb" data-color-thumb></span></div>
+        <div class="color-hue" data-color-hue tabindex="0" role="slider" aria-label="Matiz da cor: arraste para mudar a cor base"><span class="color-hue-thumb" data-color-hue-thumb></span></div>
+        <div class="color-swatches" data-color-swatches role="listbox" aria-label="Cores prontas"></div>
+        <p class="color-hex-hint" data-color-hint hidden>Use um código como #7c5cff.</p>
+      </div>
+        <div class="modal-actions modal-actions-left">
+          <label class="btn btn-small file-btn">Foto de perfil
+            <input id="profile-avatar-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </label>
+          <button id="profile-avatar-remove-btn" class="btn btn-small" type="button">Remover foto</button>
+          <label class="btn btn-small file-btn">Banner do perfil
+            <input id="profile-banner-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          </label>
+          <button id="profile-banner-remove-btn" class="btn btn-small" type="button">Remover banner</button>
+        </div>
+        <p class="modal-note">GIF/WebP animado funciona: foto até 1 MB, banner até 2 MB.</p>
+        <div class="modal-actions">
+          <button id="profile-save-btn" class="btn btn-primary" type="button">Salvar perfil</button>
+        </div>
+      </section>
+
+      <section id="settings-section-conta" class="settings-section" hidden>
+        <h2>Conta</h2>
+        <p class="modal-note">A conta é <strong>opcional</strong>: sem entrar, você usa o Call do Rato como sempre, com a mesma sala e o mesmo convite. Entrando, seu perfil, o convite da sala e os áudios do soundboard ficam salvos na conta e aparecem nos outros aparelhos.</p>
+        <p class="modal-note" id="account-status" role="status"></p>
+        <div id="account-logged-out">
+          <label for="account-username-input">Usuário</label>
+          <input id="account-username-input" type="text" maxlength="30" placeholder="Ex.: carllos" autocomplete="username" spellcheck="false">
+          <label for="account-email-input">E-mail (opcional, só para criar conta)</label>
+          <input id="account-email-input" type="email" maxlength="120" placeholder="voce@exemplo.com" autocomplete="email" spellcheck="false">
+          <label for="account-password-input">Senha</label>
+          <div class="password-field">
+            <input id="account-password-input" type="password" maxlength="200" placeholder="Sua senha" autocomplete="current-password">
+            <button id="account-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+          </div>
+          <div class="modal-actions modal-actions-left">
+            <button id="account-login-btn" class="btn btn-primary btn-small" type="button">Entrar</button>
+            <button id="account-register-btn" class="btn btn-small" type="button">Criar conta</button>
+            <button id="account-google-btn" class="btn btn-small" type="button">Entrar com Google</button>
+          </div>
+          <p class="modal-note">Ao entrar pela primeira vez, o que já está neste PC (perfil, sala e soundboard) sobe para a conta sem apagar nada.</p>
+        </div>
+        <div id="account-logged-in" hidden>
+          <p class="modal-note" id="account-who"></p>
+          <div class="modal-actions modal-actions-left">
+            <button id="account-google-link-btn" class="btn btn-small" type="button">Vincular Google</button>
+            <button id="account-sync-now-btn" class="btn btn-small" type="button">Sincronizar agora</button>
+            <button id="account-force-push-btn" class="btn btn-small" type="button" title="Se outro aparelho colocou outro perfil na conta, este botão republica o perfil e a sala deste PC por cima (os áudios dos dois lados são mantidos)">Enviar perfil deste PC para a conta</button>
+            <button id="account-logout-btn" class="btn btn-small" type="button">Sair da conta</button>
+          </div>
+          <h3>Trocar senha</h3>
+          <label for="account-current-password-input">Senha atual</label>
+          <div class="password-field">
+            <input id="account-current-password-input" type="password" maxlength="200" autocomplete="current-password">
+            <button id="account-current-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+          </div>
+          <label for="account-new-password-input">Nova senha</label>
+          <div class="password-field">
+            <input id="account-new-password-input" type="password" maxlength="200" autocomplete="new-password">
+            <button id="account-new-password-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+          </div>
+          <label for="account-new-password2-input">Repita a nova senha</label>
+          <div class="password-field">
+            <input id="account-new-password2-input" type="password" maxlength="200" autocomplete="new-password">
+            <button id="account-new-password2-input-eye" class="password-eye" type="button" aria-label="Mostrar senha" aria-pressed="false" title="Mostrar senha"><svg class="ic" aria-hidden="true"><use href="#i-eye"></use></svg></button>
+          </div>
+          <div class="modal-actions modal-actions-left">
+            <button id="account-password-btn" class="btn btn-primary btn-small" type="button">Trocar senha</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="settings-section-voz" class="settings-section" hidden>
+        <h2>Voz e vídeo</h2>
+        <div class="settings-two-cols">
+          <div>
+            <label for="mic-device-select">Microfone</label>
+            <select id="mic-device-select" class="mic-select">
+              <option value="">Microfone padrão do Windows</option>
+            </select>
+          </div>
+          <div>
+            <label for="speaker-device-select">Alto-falante</label>
+            <select id="speaker-device-select" class="mic-select">
+              <option value="">Alto-falante padrão do Windows</option>
+            </select>
+          </div>
+          <div>
+            <label for="mic-volume-input">Volume do microfone <span id="mic-volume-value">200%</span></label>
+            <input id="mic-volume-input" type="range" min="0" max="400" value="200">
+            <p class="modal-note">Padrão 200%, até 400% se precisar. Vale na hora, mesmo na call.</p>
+          </div>
+          <div>
+            <label for="speaker-volume-input">Volume do alto-falante</label>
+            <input id="speaker-volume-input" type="range" min="0" max="100" value="100">
+          </div>
+        </div>
+        <p id="speaker-note" class="modal-note" hidden></p>
+
+        <div class="mic-test-row">
+          <button id="mic-test-btn" class="btn btn-primary btn-small" type="button">Testar microfone</button>
+          <div id="mic-test-segments" class="mic-segments" aria-hidden="true"></div>
+        </div>
+        <div id="mic-test-box" hidden>
+          <div class="mic-test-meter"><div id="mic-test-level"></div></div>
+          <p id="mic-test-status" class="mic-test-status"></p>
+        </div>
+        <label class="check-label" for="mic-test-hear">
+          <input id="mic-test-hear" type="checkbox"> Ouvir meu microfone no teste (use fone para não dar eco)
+        </label>
+        <p class="modal-note">O teste é só no seu PC: usa o microfone, o ganho e a supressão escolhidos acima e <strong>não vai para a call</strong>. Ele para sozinho ao fechar as Configurações ou trocar de aba.</p>
+
+        <h3>Sensibilidade de entrada</h3>
+        <label for="sensitivity-input">Limiar para acender o indicador de fala</label>
+        <input id="sensitivity-input" type="range" min="1" max="30" value="4">
+        
+
+        <h3>Processamento de áudio</h3>
+        <label class="check-label" for="echo-cancel-input">
+          <input id="echo-cancel-input" type="checkbox" checked> Cancelamento de eco
+        </label>
+        <label for="noise-mode-select">Supressão de ruído de fundo</label>
+        <select id="noise-mode-select" class="mic-select">
+          <option value="nativa">Padrão do Windows/Chromium (recomendado)</option>
+          <option value="forte">Forte (RNNoise, experimental)</option>
+          <option value="desligada">Desligada</option>
+        </select>
+        <label for="noise-intensity-select">Intensidade da supressão forte</label>
+        <select id="noise-intensity-select" class="mic-select">
+          <option value="leve">Leve</option>
+          <option value="media">Média</option>
+          <option value="forte">Forte</option>
+        </select>
+        <label class="check-label" for="auto-gain-input">
+          <input id="auto-gain-input" type="checkbox"> Ganho automático do microfone
+        </label>
+        <p class="modal-note">A forte (RNNoise) é experimental e só liga se você escolher aqui; se a voz sumir, volte para a nativa.</p>
+
+        <h3>Transmissões dos outros</h3>
+        <label class="check-label" for="auto-open-share-input">
+          <input id="auto-open-share-input" type="checkbox"> Abrir transmissão automaticamente
+        </label>
+        <p class="modal-note">Desligado: você clica no quadrado <strong>AO VIVO</strong> para assistir.</p>
+
+        <h3>Qualidade da transmissão de tela</h3>
+        <label for="screen-quality-select">Qualidade da sua tela transmitida</label>
+        <select id="screen-quality-select" class="mic-select">
+          <option value="auto">Automática (recomendado)</option>
+          <option value="2160">4K (3840×2160)</option>
+          <option value="1080">1080p</option>
+          <option value="720">720p</option>
+          <option value="480">480p</option>
+        </select>
+        <p class="modal-note">Na automática, começa em 4K e baixa se a rede apertar — a voz tem prioridade.</p>
+
+        <h3>Iniciar com o Windows</h3>
+        <label class="check-label" for="auto-start-input">
+          <input id="auto-start-input" type="checkbox"> Abrir o Call do Rato quando o Windows iniciar
+        </label>
+        <p class="modal-note">Com <strong>Manter sala online</strong> ligado, já entra mutado segurando a sala.</p>
+
+        <h3>Push-to-talk e atalhos</h3>
+        <label for="input-mode-select">Modo do microfone</label>
+        <select id="input-mode-select" class="mic-select">
+          <option value="open">Voz aberta (padrão)</option>
+          <option value="ptt">Push-to-talk (segurar a tecla para falar)</option>
+        </select>
+        <div class="shortcut-rows">
+          <div class="shortcut-row"><span>Tecla do push-to-talk</span><button id="ptt-key-btn" class="btn btn-small shortcut-btn" type="button">V</button></div>
+          <div class="shortcut-row"><span>Mutar / desmutar</span><button id="mute-key-btn" class="btn btn-small shortcut-btn" type="button">Ctrl+M</button></div>
+          <div class="shortcut-row"><span>Ensurdecer / ouvir</span><button id="deafen-key-btn" class="btn btn-small shortcut-btn" type="button">Ctrl+D</button></div>
+        </div>
+        <p class="modal-note">Clique numa tecla e aperte a nova combinação. No site, mutar, ensurdecer e o push-to-talk funcionam com esta aba em foco (o navegador não tem atalho global com o jogo em foco).</p>
+        <p class="modal-note" id="shortcut-status"></p>
+
+        <h3>Soundboard</h3>
+        <label class="check-label" for="soundboard-enabled-input">
+          <input id="soundboard-enabled-input" type="checkbox" checked> Ouvir o soundboard dos outros
+        </label>
+        <label for="soundboard-volume-input">Volume do soundboard</label>
+        <input id="soundboard-volume-input" type="range" min="0" max="100" value="70">
+
+        <h3>Sons da call</h3>
+        <label class="check-label" for="call-sounds-input">
+          <input id="call-sounds-input" type="checkbox" checked> Sons de entrar e sair da call
+        </label>
+        <label for="call-sound-volume-input">Volume dos sons de entrar/sair</label>
+        <input id="call-sound-volume-input" type="range" min="0" max="100" value="70">
+        <div class="modal-actions modal-actions-left">
+          <button id="call-sound-test-join-btn" class="btn btn-small" type="button">Testar som de entrar</button>
+          <button id="call-sound-test-leave-btn" class="btn btn-small" type="button">Testar som de sair</button>
+        </div>
+        
+
+        <h3>Notificações e histórico</h3>
+        <label class="check-label" for="desktop-notifications-input">
+          <input id="desktop-notifications-input" type="checkbox" checked> Notificações do Windows
+        </label>
+        <label class="check-label" for="notify-join-input">
+          <input id="notify-join-input" type="checkbox" checked> Avisar quando alguém entrar na call
+        </label>
+        <label class="check-label" for="notify-mention-input">
+          <input id="notify-mention-input" type="checkbox" checked> Avisar quando me mencionarem (@meu nome)
+        </label>
+        <p class="modal-note">Só quando a janela não está em foco.</p>
+        <div class="modal-actions modal-actions-left">
+          <button id="clear-chat-history-btn" class="btn btn-small" type="button">Limpar histórico de conversa deste PC</button>
+        </div>
+        <p class="modal-note">O histórico fica salvo só neste computador.</p>
+      </section>
+
+      <section id="settings-section-servidor" class="settings-section" hidden>
+        <h2>Servidor (LiveKit)</h2>
+        <p class="modal-note">Sem as duas URLs, usa o modo direto (P2P). Se o servidor não responder, volta sozinho para o direto e avisa no # logs.</p>
+        <label class="check-label" for="livekit-enabled-input">
+          <input id="livekit-enabled-input" type="checkbox" checked> Usar o modo servidor (LiveKit) quando configurado
+        </label>
+        <label for="livekit-worker-url-input">URL do Worker (token)</label>
+        <input id="livekit-worker-url-input" type="text" placeholder="https://carllos.taild5caba.ts.net:8443/calltela/token" autocomplete="off" spellcheck="false">
+        <label for="livekit-url-input">URL do LiveKit (Project URL)</label>
+        <input id="livekit-url-input" type="text" placeholder="wss://carllos.taild5caba.ts.net:8443/calltela/livekit" autocomplete="off" spellcheck="false">
+        <p class="modal-note">Todo mundo precisa das <strong>mesmas duas URLs</strong>. <strong>Nunca cole aqui a chave secreta.</strong></p>
+        <div class="modal-actions modal-actions-left">
+          <button id="livekit-save-btn" class="btn btn-primary btn-small" type="button">Salvar servidor</button>
+          <button id="livekit-test-btn" class="btn btn-small" type="button">Testar Worker</button>
+        </div>
+        <p class="modal-note" id="livekit-status"></p>
+      </section>
+
+      <section id="settings-section-aparencia" class="settings-section" hidden>
+        <h2>Aparência</h2>
+        <span class="field-label" id="appearance-accent-input-label">Cor de destaque do seu avatar</span>
+      <div class="color-picker" data-color-picker="appearance-accent-input" role="group" aria-labelledby="appearance-accent-input-label">
+        <input id="appearance-accent-input" type="hidden" value="#5865f2">
+        <div class="color-picker-top">
+          <span class="color-preview" data-color-preview aria-hidden="true"><span data-color-initials></span></span>
+          <span class="color-preview-text"><strong data-color-name>Prévia do avatar</strong><small>Toque numa cor ou digite o código</small></span>
+          <span class="color-hex-wrap"><span aria-hidden="true">#</span><input class="color-hex" data-color-hex type="text" maxlength="7" autocomplete="off" spellcheck="false" aria-label="Código hexadecimal da cor"></span>
+        </div>
+        <div class="color-area" data-color-area tabindex="0" role="slider" aria-label="Área de cor: arraste a bolinha para escolher o tom"><span class="color-thumb" data-color-thumb></span></div>
+        <div class="color-hue" data-color-hue tabindex="0" role="slider" aria-label="Matiz da cor: arraste para mudar a cor base"><span class="color-hue-thumb" data-color-hue-thumb></span></div>
+        <div class="color-swatches" data-color-swatches role="listbox" aria-label="Cores prontas"></div>
+        <p class="color-hex-hint" data-color-hint hidden>Use um código como #7c5cff.</p>
+      </div>
+        <label for="theme-select">Tema</label>
+        <select id="theme-select" class="mic-select">
+          <option value="dark">Escuro</option>
+          <option value="darker">Mais escuro</option>
+        </select>
+        <label class="check-label" for="compact-members-input">
+          <input id="compact-members-input" type="checkbox"> Lista de membros compacta
+        </label>
+        <p class="modal-note">Pressione <strong>F11</strong> para tela cheia e o botão de maximizar da janela para ocupar a tela toda.</p>
+      </section>
+
+      <section id="settings-section-sobre" class="settings-section" hidden>
+        <h2>Sobre</h2>
+        <img class="brand-logo brand-logo-about" src="logo-rato.png" alt="Logo do Call do Rato">
+        <p class="modal-note" id="about-version">Call do Rato</p>
+        <p class="modal-note">Conta opcional em Configurações &gt; Conta. Sem entrar, perfil, sala e configurações ficam só neste computador.</p>
+        <div class="modal-actions modal-actions-left">
+          <button id="settings-check-update-btn" class="btn btn-small" type="button">Verificar atualizações</button>
+          <button id="settings-diagnostics-btn" class="btn btn-small" type="button">Copiar diagnóstico</button>
+        </div>
+        <p class="modal-note" id="settings-update-status"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="image-lightbox" class="image-lightbox" hidden><img id="image-lightbox-img" alt="Imagem compartilhada"></div>
+
+<!-- Cartão de perfil -->
+<div id="profile-card-modal" class="modal" hidden>
+  <div class="profile-card-wrap">
+    <button class="modal-close" data-close-modal="profile-card-modal" type="button" title="Fechar" aria-label="Fechar"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div id="profile-card-content"></div>
+  </div>
+</div>
+
+<!-- Seletor de tela/janela -->
+<div id="picker-modal" hidden>
+  <div class="picker-card">
+    <h2>O que você quer transmitir?</h2>
+    <p class="picker-hint">A <strong>tela inteira</strong> é a opção mais confiável — janela de jogo pode sair preta para quem assiste. Até 4K a 30 fps, na resolução real da sua tela.</p>
+    <label class="check-label picker-audio-label" for="picker-share-audio">
+      <input id="picker-share-audio" type="checkbox" checked> Compartilhar o áudio do sistema/jogo junto
+    </label>
+    <p class="picker-hint" id="picker-audio-note">O som do PC só entra transmitindo a <strong>tela inteira</strong> no Windows; janela vai sem áudio. Quem assiste controla o volume na live.</p>
+    <div id="picker-grid"></div>
+    <p id="picker-error" class="error" role="alert" hidden></p>
+    <div class="picker-actions">
+      <button id="picker-cancel-btn" class="btn" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Atualização automática (1.6.1+): bloqueia a entrada até atualizar -->
+<div id="update-overlay" class="update-overlay" hidden>
+  <div class="update-card" role="alertdialog" aria-labelledby="update-title">
+    <img class="brand-logo brand-logo-update" src="logo-rato.png" alt="">
+    <h2 id="update-title">Tem uma atualização</h2>
+    <p class="update-version-line" id="update-version-line"></p>
+    <p class="update-notes-label" id="update-notes-label" hidden>O que muda nesta versão:</p>
+    <p class="modal-note update-notes" id="update-notes"></p>
+    <div class="update-progress" id="update-progress-wrap" hidden>
+      <div class="update-progress-bar" id="update-progress-bar"></div>
+    </div>
+    <p class="modal-note" id="update-status"></p>
+    <div class="modal-actions">
+      <button id="update-later-btn" class="btn" type="button" hidden>Depois</button>
+      <button id="update-apply-btn" class="btn btn-primary" type="button">Atualizar agora</button>
+    </div>
+  </div>
+</div>
+
+<div id="audio-sink" hidden></div>
+
+<script src="vendor/peerjs.min.js"></script>
+<script src="vendor/livekit-client.umd.js"></script>
+<script src="vendor/rnnoise-data.js"></script>
+<script src="logo-data.js"></script>
+<script src="web-shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
