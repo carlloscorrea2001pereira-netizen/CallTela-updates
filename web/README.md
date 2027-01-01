@@ -9,7 +9,7 @@ mesma Sala Geral. Sem instalar nada e sem login.
 - Mesma base de sempre: servidor LiveKit no PC do Carllos (precisa
   estar ligado), mesmo convite, mesmo chat, membros, voz,
   transmissão de tela, soundboard, perfil e configurações.
-- SEM LOGIN (web-2.0.0, decisão do Carllos): nada de conta,
+- SEM LOGIN (desde a web-2.0.0, decisão do Carllos): nada de conta,
   Google ou vincular login. Entrada só com o convite guardado no
   navegador; nome/perfil/soundboard ficam locais neste navegador.
 - Desempenho: entrar na call reaproveita a conexão já aberta da
@@ -21,7 +21,9 @@ mesma Sala Geral. Sem instalar nada e sem login.
   GUIA-SERVIDOR-PC.md do pacote do servidor.
 - O convite nunca vai no código do site nem no link: cada pessoa
   cola o convite na tela uma vez e ele fica guardado no navegador
-  dela.
+  dela. O botão de copiar convite copia só o código, sem texto ao
+  redor (web-2.0.1); colar o texto gigante antigo continua
+  funcionando.
 - O site é gerado do mesmo código da interface do programa
   (`../calltela/renderer`) por `build-web.js`, com `web-shim.js`
   respondendo no navegador as chamadas que no programa iam para o

@@ -12265,13 +12265,7 @@ function formatGroupCode(code) {
   return hasValidGroupChecksum(clean) ? 'CT-' + grouped : grouped;
 }
 function groupInviteText(group) {
-  return 'Convite para a Sala Geral no Call do Rato: '
-    + formatGroupCode(group.code)
-    + '. Para entrar: abra o Call do Rato, clique em "Entrar com convite", '
-    + 'cole este convite inteiro e clique em "Entrar na call" — você '
-    + 'cai direto na call da Sala Geral. Se a call ainda não estiver '
-    + 'aberta, você abre ela e quem te convidou entra em seguida na '
-    + 'mesma call. É uma sala só: não crie grupo nenhum.';
+  return formatGroupCode(group.code); /* web: so o codigo */
 }
 async function copyTextToClipboard(text, successMsg) {
   try {
